@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메타PRO 분석보고서 – 조승훈 수학</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B1D3A;--navy-deep:#06122B;--navy-light:#132D54;--gold:#C9A962;--gold-light:#E8D5A3;--gold-dark:#A88B3D;--white:#F8F6F1;--text:#E8E4DC;--text-muted:#9BA3B2;--accent-blue:#3B7DD8;--accent-green:#4CAF7D;--accent-red:#D94E5D;--accent-amber:#E8A838;--accent-purple:#8B5CF6;--card-bg:rgba(19,45,84,.45);--card-border:rgba(201,169,98,.15)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Sans KR',sans-serif;background:var(--navy-deep);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+  .hero{background:linear-gradient(165deg,var(--navy-deep) 0%,var(--navy) 40%,var(--navy-light) 100%);padding:60px 40px 50px;position:relative;overflow:hidden;border-bottom:2px solid var(--gold)}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(201,169,98,.08) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(59,125,216,.05) 0%,transparent 50%)}
+  .hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}
+  .brand-line{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:28px}
+  .brand-line::before{content:'';width:32px;height:2px;background:var(--gold)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:40px;font-weight:800;color:var(--white);letter-spacing:-.5px;margin-bottom:8px}
+  .hero h1 span{color:var(--gold)}
+  .hero-sub{font-size:15px;color:var(--text-muted);font-weight:300;margin-bottom:32px}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .info-item{background:rgba(255,255,255,.04);border:1px solid rgba(201,169,98,.12);border-radius:10px;padding:14px 18px}
+  .info-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);font-weight:600;margin-bottom:4px}
+  .info-value{font-size:16px;font-weight:600;color:var(--white)}
+  .info-value.alert{color:var(--accent-red);font-size:22px;font-weight:700}
+  .info-value.highlight{color:var(--gold);font-size:22px;font-weight:700}
+  .score-note{font-size:10px;color:var(--accent-amber);margin-top:2px}
+
+  .crisis-banner{padding:16px 40px;background:linear-gradient(90deg,rgba(217,78,93,.12),rgba(217,78,93,.04));border-bottom:1px solid rgba(217,78,93,.2);text-align:center}
+  .crisis-inner{max-width:900px;margin:0 auto;font-size:14px;color:var(--accent-red);font-weight:600}
+  .crisis-inner strong{color:var(--white)}
+
+  .main{max-width:900px;margin:0 auto;padding:40px 40px 80px}
+  .section{margin-bottom:48px}
+  .section-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid rgba(201,169,98,.15)}
+  .section-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--navy-deep);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-title{font-size:20px;font-weight:700;color:var(--white)}
+
+  .meta-5-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+  .mc{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:18px 12px;text-align:center;position:relative;overflow:hidden}
+  .mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .mc.cg::before{background:var(--accent-green)}.mc.ca::before{background:var(--accent-amber)}.mc.cb::before{background:var(--accent-blue)}.mc.cr::before{background:var(--accent-red)}.mc.cp::before{background:var(--accent-purple)}
+  .mc .lb{font-size:22px;font-weight:900;margin-bottom:2px}
+  .mc.cg .lb{color:var(--accent-green)}.mc.ca .lb{color:var(--accent-amber)}.mc.cb .lb{color:var(--accent-blue)}.mc.cr .lb{color:var(--accent-red)}.mc.cp .lb{color:var(--accent-purple)}
+  .mc .ct{font-size:18px;font-weight:900;color:var(--white);margin:4px 0 0}
+  .mc .pt{font-size:12px;font-weight:600;margin:2px 0}
+  .mc.cg .pt{color:var(--accent-green)}.mc.cr .pt{color:var(--accent-red)}.mc.cp .pt{color:var(--accent-purple)}
+  .mc .pt.zero{color:var(--text-muted)}
+  .mc .ds{font-size:9.5px;color:var(--text-muted);margin-top:6px;line-height:1.5}
+  .mc .qn{font-size:8.5px;color:var(--text-muted);margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06);line-height:1.4}
+  .mc.dg{border-color:rgba(139,92,246,.3);box-shadow:0 0 20px rgba(139,92,246,.08)}
+
+  /* 백지 경고 패널 */
+  .blank-panel{background:rgba(217,78,93,.06);border:1px solid rgba(217,78,93,.2);border-radius:14px;padding:24px 28px;margin-bottom:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .blank-icon{font-size:48px;flex-shrink:0;filter:grayscale(.3)}
+  .blank-text{flex:1;min-width:200px}
+  .blank-text .bt-title{font-size:14px;font-weight:700;color:var(--accent-red);margin-bottom:6px;letter-spacing:.5px}
+  .blank-text .bt-body{font-size:13px;color:var(--text);line-height:1.8}
+  .blank-text .bt-body strong{color:var(--white)}
+
+  /* 문항 맵 */
+  .qmap-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:24px 28px;margin-bottom:28px}
+  .qmap-title{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:16px}
+  .qmap-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+  .qc{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--navy-deep)}
+  .qc.g{background:var(--accent-green)}.qc.r{background:var(--accent-red)}.qc.p{background:var(--accent-purple);color:#fff}
+  .qmap-labels{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+  .qmap-li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)}
+  .qmap-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+
+  .chart-row{display:flex;gap:28px;align-items:center;background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:28px;margin-bottom:28px;flex-wrap:wrap}
+  .donut-wrap{flex-shrink:0}
+  .chart-legend{flex:1;min-width:200px}
+  .legend-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px;line-height:1.6}
+  .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+  .score-panel{background:linear-gradient(135deg,rgba(201,169,98,.08),rgba(201,169,98,.02));border:1px solid rgba(201,169,98,.2);border-radius:14px;padding:28px;margin-bottom:28px}
+  .score-panel-title{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:20px}
+  .score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .si{text-align:center}
+  .si .sn{font-size:10px;color:var(--text-muted);letter-spacing:1px;margin-bottom:6px;line-height:1.4}
+  .si .sv{font-size:34px;font-weight:900}
+  .si .su{font-size:14px;font-weight:400}
+  .gap-visual{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;padding:16px 0;flex-wrap:wrap}
+  .gb{text-align:center;padding:10px 16px;border-radius:10px;min-width:72px}
+  .gb .gv{font-size:24px;font-weight:900}
+  .gb .gl{font-size:9px;color:var(--text-muted);letter-spacing:1px;margin-top:3px}
+  .ga{font-size:16px;color:var(--text-muted)}
+  .gd{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+
+  .analysis-box{background:rgba(255,255,255,.03);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:18px 22px;font-size:14px;line-height:1.9;color:var(--text)}
+  .analysis-box strong{color:var(--white);font-weight:600}
+
+  .weakness-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:24px 28px;margin-bottom:16px;position:relative}
+  .weakness-card::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:2px}
+  .weakness-card.meta::before{background:var(--accent-red)}
+  .weakness-card.wall::before{background:var(--accent-purple)}
+  .weakness-card.sloppy::before{background:var(--accent-amber)}
+  .weakness-tag{display:inline-block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:4px;margin-bottom:12px}
+  .weakness-card.meta .weakness-tag{background:rgba(217,78,93,.15);color:var(--accent-red)}
+  .weakness-card.wall .weakness-tag{background:rgba(139,92,246,.15);color:var(--accent-purple)}
+  .weakness-card.sloppy .weakness-tag{background:rgba(232,168,56,.15);color:var(--accent-amber)}
+  .weakness-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px}
+  .weakness-body{font-size:14px;color:var(--text);line-height:1.9}
+  .weakness-body strong{color:var(--white)}
+  .weakness-nums{display:inline-flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .wn{font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--white)}
+
+  .solution-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:28px;margin-bottom:16px;position:relative;overflow:hidden}
+  .solution-card::after{content:attr(data-num);position:absolute;top:-8px;right:16px;font-family:'Playfair Display',serif;font-size:72px;font-weight:800;color:rgba(201,169,98,.06);line-height:1}
+  .solution-badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:4px;margin-bottom:10px}
+  .solution-badge.gold{color:var(--gold);background:rgba(201,169,98,.1)}
+  .solution-badge.urgent{color:var(--accent-red);background:rgba(217,78,93,.12)}
+  .solution-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:14px}
+  .solution-body{font-size:14px;line-height:1.9;color:var(--text)}
+  .solution-body strong{color:var(--white)}
+  .solution-step{display:flex;gap:12px;margin-top:14px;padding:14px 16px;background:rgba(255,255,255,.03);border-radius:8px;font-size:13px;line-height:1.8}
+  .step-icon{flex-shrink:0;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step-icon.gold-icon{background:rgba(201,169,98,.15);color:var(--gold)}
+  .step-icon.red-icon{background:rgba(217,78,93,.15);color:var(--accent-red)}
+
+  .final-box{background:linear-gradient(135deg,rgba(201,169,98,.12),rgba(201,169,98,.04));border:2px solid rgba(201,169,98,.25);border-radius:16px;padding:32px}
+  .final-icon{font-size:32px;margin-bottom:12px;text-align:center}
+  .final-title{font-size:18px;font-weight:800;color:var(--gold);margin-bottom:16px;letter-spacing:1px;text-align:center}
+  .final-body{font-size:14px;line-height:2;color:var(--text);max-width:720px;margin:0 auto}
+  .final-body strong{color:var(--white);font-weight:600}
+  .final-step{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .final-num{color:var(--gold);font-weight:800;font-size:16px;flex-shrink:0}
+
+  .footer{text-align:center;padding:32px 40px;border-top:1px solid rgba(201,169,98,.1);font-size:11px;color:var(--text-muted);letter-spacing:1px}
+  .footer-brand{color:var(--gold);font-weight:600}
+
+  @media print{body{background:#fff;color:#222}.hero{background:#0B1D3A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media(max-width:700px){.hero{padding:40px 20px 36px}.hero h1{font-size:26px}.main{padding:24px 20px 60px}.meta-5-grid{grid-template-columns:repeat(3,1fr)}.score-row{grid-template-columns:repeat(2,1fr)}.chart-row{flex-direction:column}.info-grid{grid-template-columns:repeat(2,1fr)}.qmap-grid{grid-template-columns:repeat(10,1fr)}.blank-panel{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-line">이든관리형학습센터 · 미사이든학원 · META PRO SYSTEM</div>
+    <h1>수능 수학문제 메타인지 <span>분석 보고서</span></h1>
+    <p class="hero-sub">확·찍·시·실·모 5단계 분류 기반 맞춤형 코칭 리포트</p>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">이름</div><div class="info-value">조승훈</div></div>
+      <div class="info-item"><div class="info-label">학년</div><div class="info-value">고3</div></div>
+      <div class="info-item"><div class="info-label">과목</div><div class="info-value">수학 (미적분)</div></div>
+      <div class="info-item"><div class="info-label">대상 시험</div><div class="info-value">모의평가</div></div>
+      <div class="info-item">
+        <div class="info-label">기재 원점수</div>
+        <div class="info-value">56점</div>
+        <div class="score-note">⚠ 실제 합산 50점과 6점 오차</div>
+      </div>
+      <div class="info-item"><div class="info-label">실제 원점수</div><div class="info-value alert">50점</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="crisis-banner">
+  <div class="crisis-inner">⚠ '모' 12문항(44점) — 시험지의 <strong>절반 가까운 배점이 접근조차 불가</strong> | 심층분석표 하단 <strong>전면 백지</strong> — 메타인지 고찰 부재</div>
+</div>
+
+<main class="main">
+
+  <!-- SECTION 1 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">메타인지 5단계 심층 분석 (확·찍·시·실·모)</div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.8">
+      학생이 기재한 원점수 56점과 실제 문항별 체크 합산 50점 사이에 6점 오차가 발생했습니다. 객관적 진단을 위해 <strong style="color:var(--white)">학생이 직접 체크한 데이터 기준(50점)</strong>으로 산출했습니다.
+    </p>
+
+    <!-- 백지 경고 패널 -->
+    <div class="blank-panel">
+      <div class="blank-icon">📋</div>
+      <div class="blank-text">
+        <div class="bt-title">⚠ 가장 치명적인 SIGNAL — 심층분석표 하단 전면 백지</div>
+        <div class="bt-body">'원인 및 보완점', '실수 원인', '시험 과정 자기평가' 등 <strong>글씨를 써야 하는 모든 칸이 백지</strong>입니다. 채점 후 동그라미와 엑스만 치고 넘어가는 수동적 학습 습관을 보여줍니다. <strong>'왜 틀렸는가'에 대한 고찰이 없다면 메타인지 점수는 결코 오르지 않습니다.</strong></div>
+      </div>
+    </div>
+
+    <div class="meta-5-grid">
+      <div class="mc cg">
+        <div class="lb">확</div>
+        <div class="ct">16문항</div>
+        <div class="pt">50점</div>
+        <div class="ds">확실히 아는 문제<br>기본 2·3·4점 확실 확보</div>
+      </div>
+      <div class="mc ca">
+        <div class="lb">찍</div>
+        <div class="ct">0문항</div>
+        <div class="pt zero">0점</div>
+        <div class="ds">찍어서 맞춘 문제<br>해당 없음</div>
+      </div>
+      <div class="mc cb">
+        <div class="lb">시</div>
+        <div class="ct">0문항</div>
+        <div class="pt zero">0점</div>
+        <div class="ds">시간 부족 문제<br>해당 없음</div>
+      </div>
+      <div class="mc cr">
+        <div class="lb">실</div>
+        <div class="ct">2문항</div>
+        <div class="pt">6점</div>
+        <div class="ds">단순 실수<br>비교적 쉬운 3점 문항</div>
+        <div class="qn">▸ 6번, 16번 (3점)</div>
+      </div>
+      <div class="mc cp dg">
+        <div class="lb">모</div>
+        <div class="ct">12문항</div>
+        <div class="pt">44점</div>
+        <div class="ds">⚠ 아예 모르는 문제<br>중반부 이후 전면 포기<br>미적분 3점도 접근 불가</div>
+      </div>
+    </div>
+
+    <!-- 문항 맵 -->
+    <div class="qmap-panel">
+      <div class="qmap-title">30문항 전체 맵 — 중반부 이후 '모(보라색)'의 벽</div>
+      <div class="qmap-grid">
+        <div class="qc g">1</div><div class="qc g">2</div><div class="qc g">3</div><div class="qc g">4</div><div class="qc g">5</div>
+        <div class="qc r">6</div><div class="qc g">7</div><div class="qc g">8</div><div class="qc g">9</div><div class="qc g">10</div>
+        <div class="qc g">11</div><div class="qc g">12</div><div class="qc p">13</div><div class="qc p">14</div><div class="qc p">15</div>
+        <div class="qc r">16</div><div class="qc g">17</div><div class="qc g">18</div><div class="qc g">19</div><div class="qc p">20</div>
+        <div class="qc p">21</div><div class="qc p">22</div><div class="qc g">23</div><div class="qc p">24</div><div class="qc p">25</div>
+        <div class="qc p">26</div><div class="qc p">27</div><div class="qc g">28</div><div class="qc p">29</div><div class="qc p">30</div>
+      </div>
+      <div class="qmap-labels">
+        <div class="qmap-li"><div class="qmap-dot" style="background:var(--accent-green)"></div>확 — 16문항 (50점)</div>
+        <div class="qmap-li"><div class="qmap-dot" style="background:var(--accent-red)"></div>실 — 2문항 (6번·16번)</div>
+        <div class="qmap-li"><div class="qmap-dot" style="background:var(--accent-purple)"></div>모 — 12문항 (44점)</div>
+      </div>
+    </div>
+
+    <!-- 도넛 차트 -->
+    <div class="chart-row">
+      <div class="donut-wrap">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="65" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="22"/>
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#4CAF7D" stroke-width="22"
+                  stroke-dasharray="217.9 190.5" stroke-dashoffset="0"
+                  transform="rotate(-90 85 85)" stroke-linecap="round"/>
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#D94E5D" stroke-width="22"
+                  stroke-dasharray="27.2 381.2" stroke-dashoffset="-217.9"
+                  transform="rotate(-90 85 85)"/>
+          <circle cx="85" cy="85" r="65" fill="none" stroke="#8B5CF6" stroke-width="22"
+                  stroke-dasharray="163.3 245.1" stroke-dashoffset="-245.1"
+                  transform="rotate(-90 85 85)"/>
+          <text x="85" y="75" text-anchor="middle" fill="#D94E5D" font-size="24" font-weight="900" font-family="'Playfair Display',serif">50</text>
+          <text x="85" y="95" text-anchor="middle" fill="#9BA3B2" font-size="10" letter-spacing="1.5">점 · 실제 득점</text>
+        </svg>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4CAF7D"></div><strong style="color:#fff">확</strong>&nbsp; 16문항 (50점) — 기본 문항 확실 확보</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8A838"></div><strong style="color:#fff">찍</strong>&nbsp; 0문항 — 해당 없음</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3B7DD8"></div><strong style="color:#fff">시</strong>&nbsp; 0문항 — 시간 부족 해당 없음</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#D94E5D"></div><strong style="color:#fff">실</strong>&nbsp; 2문항 (6점) — 6·16번, 비교적 쉬운 3점 누수</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div><strong style="color:#fff">모</strong>&nbsp; 12문항 (44점) — ⚠ 중반부 이후 전면 접근 불가</div>
+      </div>
+    </div>
+
+    <!-- 4지표 점수 -->
+    <div class="score-panel">
+      <div class="score-panel-title">💡 메타인지 점수 지표 분석</div>
+      <div class="score-row">
+        <div class="si"><div class="sn">실제 원점수<br>(체크 합산)</div><div class="sv" style="color:var(--accent-red)">50<span class="su">점</span></div></div>
+        <div class="si"><div class="sn">P점수<br>(진짜 내 실력)</div><div class="sv" style="color:var(--accent-green)">50<span class="su">점</span></div></div>
+        <div class="si"><div class="sn">메타 A점수<br>(스킬의 영역)</div><div class="sv" style="color:var(--accent-blue)">53<span class="su">점</span></div></div>
+        <div class="si"><div class="sn">메타 A+점수<br>(지식의 영역)</div><div class="sv" style="color:var(--gold)">78<span class="su">점</span></div></div>
+      </div>
+
+      <div class="gap-visual">
+        <div class="gb" style="background:rgba(76,175,125,.12);border:1px solid rgba(76,175,125,.3)"><div class="gv" style="color:var(--accent-green)">50</div><div class="gl">P점수</div></div>
+        <div class="ga">→</div>
+        <div class="gb" style="background:rgba(59,125,216,.12);border:1px solid rgba(59,125,216,.3)"><div class="gv" style="color:var(--accent-blue)">53</div><div class="gl">메타A</div></div>
+        <div class="gd" style="background:rgba(59,125,216,.15);color:var(--accent-blue)">+3 스킬</div>
+        <div class="ga">→</div>
+        <div class="gb" style="background:rgba(201,169,98,.12);border:1px solid rgba(201,169,98,.3)"><div class="gv" style="color:var(--gold)">78</div><div class="gl">메타A+</div></div>
+        <div class="gd" style="background:rgba(201,169,98,.15);color:var(--gold)">+28 지식</div>
+      </div>
+
+      <div class="analysis-box">
+        조승훈 학생은 기본 개념을 묻는 쉬운 2·3·4점 문항(P점수 50점)은 확실하게 맞추는 <strong>기본기를 갖추고 있습니다.</strong> 그러나 중반부 이후의 4점 문항과 선택과목(미적분)의 3점 문항에서 대거 <strong>'모(Unknown)'가 12문항·44점 발생</strong>하며 한계에 부딪혔습니다. P점수(50점)와 메타 A+(78점) 사이의 <strong>28점 격차가 곧 잠재력</strong>이며, 이 격차의 핵심은 '모' 12문항의 정복에 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">영역별 약점 분석 및 취약 SIGNAL</div>
+    </div>
+
+    <div class="weakness-card meta">
+      <div class="weakness-tag">⚠ 가장 치명적</div>
+      <div class="weakness-title">① '왜 틀렸는가'에 대한 성찰 부재 — 심층분석표 전면 백지</div>
+      <div class="weakness-body">
+        분석표에서 가장 눈에 띄는 것은 '원인 및 보완점'과 하단의 '실수 원인', '시험 과정 자기평가' 등 <strong>글씨를 써야 하는 모든 칸이 백지</strong>라는 점입니다. 채점 후 동그라미와 엑스만 치고 넘어가는 수동적인 학습 습관을 보여줍니다. <strong>본인이 왜 16번을 실수했는지, 20번을 왜 못 풀었는지 고민하지 않는다면 메타인지 점수는 결코 오르지 않습니다.</strong>
+      </div>
+    </div>
+
+    <div class="weakness-card wall">
+      <div class="weakness-tag">SIGNAL — '모'의 벽</div>
+      <div class="weakness-title">② 중상급 난이도(어려운 3점~4점)에서의 전면적인 장벽</div>
+      <div class="weakness-body">
+        공통과목 13~15번, 20~22번과 선택과목 24~27번, 29~30번을 <strong>모두 '모'로 체크</strong>했습니다. 기초 연산이나 단편적인 공식을 대입하는 문제는 풀 수 있으나, <strong>조건이 두 개 이상 결합되거나 수학적 추론을 요구하는 순간 아예 접근조차 하지 못하고 포기</strong>하는 상태입니다.
+      </div>
+      <div class="weakness-nums">
+        <span class="wn">13번</span><span class="wn">14번</span><span class="wn">15번</span>
+        <span class="wn">20번</span><span class="wn">21번</span><span class="wn">22번</span>
+        <span class="wn">24번</span><span class="wn">25번</span><span class="wn">26번</span>
+        <span class="wn">27번</span><span class="wn">29번</span><span class="wn">30번</span>
+      </div>
+    </div>
+
+    <div class="weakness-card sloppy">
+      <div class="weakness-tag">SIGNAL — 꼼꼼함 부족</div>
+      <div class="weakness-title">③ 점수 계산 오류 및 3점 문항에서의 누수</div>
+      <div class="weakness-body">
+        본인의 점수를 56점으로 적었으나 <strong>실제 맞춘 배점의 합은 50점</strong>입니다. 자신의 점수조차 정확히 파악하지 못하는 덜렁거림이 6번과 16번(비교적 쉬운 3점)에서의 '실수(실)'로 고스란히 이어졌습니다. <strong>기본 점수를 지켜내는 꼼꼼함</strong>이 부족합니다.
+      </div>
+      <div class="weakness-nums">
+        <span class="wn">6번 3점 실수</span>
+        <span class="wn">16번 3점 실수</span>
+        <span class="wn">점수 합산 6점 오차</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">목표 달성을 위한 전문가 코칭 솔루션</div>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px;line-height:1.8">
+      50점대 벽을 깨고 상위권으로 도약하여 <strong style="color:var(--white)">메타 A+ 점수(78점)에 도달</strong>하기 위한 극약 처방 솔루션을 제안합니다.
+    </p>
+
+    <div class="solution-card" data-num="01">
+      <div class="solution-badge urgent">🚨 솔루션 1 · 메타인지의 시작</div>
+      <div class="solution-title">'백지'를 채우는 훈련 — 메타인지의 진짜 시작</div>
+      <div class="solution-body">
+        가장 시급한 것은 단순히 맞고 틀림을 확인하는 <strong>채점 습관을 버리는 것</strong>입니다.
+      </div>
+      <div class="solution-step">
+        <div class="step-icon red-icon">▸</div>
+        <div>오늘 당장 백지로 남겨둔 분석표 하단의 <strong style="color:#fff">'실수 원인'</strong>과 <strong style="color:#fff">'시험 중 집중력/시간 관리'</strong> 란을 스스로의 글로 채워보세요. 6번과 16번에서 부호 실수를 했는지, 산수 실수를 했는지 정확히 기록하는 것부터가 <strong style="color:#fff">진짜 성적 향상의 출발점</strong>입니다.</div>
+      </div>
+    </div>
+
+    <div class="solution-card" data-num="02">
+      <div class="solution-badge urgent">🚨 솔루션 2 · 핵심 전략</div>
+      <div class="solution-title">선택과목(미적분) '3점 문항' 정복을 위한 개념-유형 재결합</div>
+      <div class="solution-body">
+        24~27번까지 3점짜리 미적분 문제를 <strong>모두 '모'로 체크</strong>했다는 것은 미적분의 기본 응용 개념이 매우 취약하다는 뜻입니다.
+      </div>
+      <div class="solution-step">
+        <div class="step-icon red-icon">1</div>
+        <div>당분간 <strong style="color:#fff">어려운 4점 킬러(22, 30번)는 과감히 버리세요.</strong> 대신 시중의 기본 유형서(예: 수능특강 등)를 활용해 미적분 단원의 3점 난이도 유형만 100문제 이상 반복하여 풀어야 합니다.</div>
+      </div>
+      <div class="solution-step">
+        <div class="step-icon red-icon">2</div>
+        <div><strong style="color:#fff">'모'로 체크된 24~27번 유형을 '확'으로 바꾸는 것</strong>만으로도 점수는 즉각적으로 +12점 이상 상승합니다.</div>
+      </div>
+    </div>
+
+    <div class="solution-card" data-num="03">
+      <div class="solution-badge gold">🎯 솔루션 3</div>
+      <div class="solution-title">해설지를 '번역'하는 오답 노트 작성법</div>
+      <div class="solution-body">
+        접근조차 못한 <strong>12개의 '모' 문항을 다루는 방법</strong>이 필요합니다.
+      </div>
+      <div class="solution-step">
+        <div class="step-icon gold-icon">▸</div>
+        <div>'모' 문항의 해설지를 그냥 읽고 넘기지 마세요. 해설지의 첫 두 줄을 보고 <strong style="color:#fff">"아, 문제의 이 조건 때문에 이 공식을 먼저 떠올려야 하는구나"</strong>라는 깨달음의 문장을 자신의 말로 오답 노트에 한 줄씩 기록하세요. 아이디어 발상법을 수집해야 응용력을 기를 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 최종 처방 -->
+  <section class="section">
+    <div class="final-box">
+      <div class="final-icon">💡</div>
+      <div class="final-title">최 종 처 방</div>
+      <div class="final-body">
+        조승훈 학생은 아직 <strong>자신이 무엇을 모르는지 구체적으로 들여다보기를 주저</strong>하고 있습니다. 빈칸으로 남겨둔 스스로에 대한 진단을 채워나가기 시작한다면, 숨겨진 <strong>78점(메타 A+)의 잠재력</strong>을 충분히 현실 점수로 끌어올릴 수 있습니다.<br><br>
+        <div class="final-step"><span class="final-num">①</span> <strong>분석표 백지 채우기</strong> — '왜 틀렸는가' 성찰 습관으로 메타인지 시동 걸기</div>
+        <div class="final-step"><span class="final-num">②</span> <strong>미적분 3점 유형 100문제 반복</strong> — 24~27번 '모→확' 전환으로 즉시 +12점</div>
+        <div class="final-step"><span class="final-num">③</span> <strong>해설지 '번역' 오답 노트</strong> — 아이디어 발상법 수집으로 응용력 확장</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">이든관리형학습센터 · 미사이든학원</span> · META PRO SYSTEM &nbsp;|&nbsp; 미사강변대로 80 그린프라자 7층 &nbsp;|&nbsp; 문의 010-8442-2817
+</footer>
+
+</body>
+</html>
